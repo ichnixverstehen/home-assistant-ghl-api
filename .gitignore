@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+.pytest_cache/
+.idea/
+.vscode/
+*.zip
+*.tar.gz
+.DS_Store

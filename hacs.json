@@ -1,0 +1,7 @@
+{
+  "name": "GHL API",
+  "repo": "https://github.com/ichnixverstehen/home-assistant-ghl-api",
+  "description": "Unofficial Home Assistant integration for GHL ProfiLux 4/4.1 and Mitras LX7/LX8 aquarium controllers, built on the official GHL API.",
+  "homeassistant": "2024.8.0",
+  "render_readme": true
+}

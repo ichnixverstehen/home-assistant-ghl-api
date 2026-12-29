@@ -1,0 +1,13 @@
+{
+  "domain": "ghl_api",
+  "name": "GHL API",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/ichnixverstehen/home-assistant-ghl-api",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "loggers": ["custom_components.ghl_api"],
+  "requirements": [],
+  "version": "1.0.0"
+}

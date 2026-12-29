@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GHL ProfiLux / Mitras",
+        "description": "Connect to your GHL aquarium computer. WebSocket (default) uses the documented multi-client endpoint on port 80 and works alongside other software; TCP uses the single-client API on port 10002.",
+        "data": {
+          "host": "Host",
+          "transport": "Transport",
+          "port": "TCP port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the ProfiLux / Mitras device. An IP address always works. Prefer the .local mDNS name (e.g. profilux.local): Home Assistant resolves .local via multicast DNS, while a bare hostname often fails - HA (especially HA OS) does not forward single-label names to your router's DNS by default.",
+          "transport": "WebSocket (recommended, multi-client) or TCP (single client)",
+          "port": "Only used when Transport is TCP (default 10002)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the device. Check the address and that the device is reachable (WebSocket: port 80, TCP: the configured port). With TCP, note that the port serves one client at a time - close GHL Control Center / GHL Connect first, or switch to WebSocket."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GHL options",
+        "description": "Adjust transport, polling and the number of probed resources. WebSocket (default) connects to port 80 and allows multiple clients; TCP uses the single-client API on the port field below (default 10002). Unavailable resources are skipped automatically. Changing the transport or resource counts reloads the integration.",
+        "data": {
+          "transport": "Transport",
+          "port": "TCP port",
+          "scan_interval": "Scan interval (seconds)",
+          "timeout": "Timeout per command (seconds)",
+          "max_sensor_index": "Sensor slots to probe",
+          "max_switch_index": "Switch channels to probe",
+          "max_doser_index": "Dosing pumps to probe",
+          "max_flow_index": "Flow sensors to probe",
+          "max_level_index": "Level sensors to probe",
+          "max_ion_index": "Ion Director channels to probe",
+          "max_illum_index": "Illumination channels to probe",
+          "thunderstorm_duration": "Thunderstorm duration (minutes)",
+          "use_names": "Use device-given names (DESCRIPTION, ProfiLux only)",
+          "hide_unnamed": "Hide channels without a device-given name",
+          "sensor_config": "Sensor units / device classes"
+        },
+        "data_description": {
+          "port": "TCP port (default 10002). Only used when Transport is TCP - WebSocket ignores this field and always connects to port 80.",
+          "scan_interval": "How often the available resources are polled. The default is 10 s, the minimum 5 s; a poll of your configured channels typically finishes within a few seconds, so the next poll starts with plenty of headroom. Increase to reduce load on the device or network.",
+          "timeout": "The device normally answers within a fraction of a second; 10 s is a generous default, 5-10 s suits LAN setups",
+          "hide_unnamed": "Channels the GHL software describes with an empty name are treated as unused and get no entities. Rename a channel in the GHL software and reload the integration to show it. Requires \"Use device-given names\".",
+          "sensor_config": "The GHL API does not expose units, so configure them here: entries \"index=unit:device_class\" separated by \";\" (device class optional). Example: 0=°C:temperature;1=pH — slot 0 gets the unit °C with device class temperature (enables unit conversion and graphs), slot 1 gets the unit pH without a class. Indices are 0-based: the entity \"Sensor 1\" is slot 0, \"Sensor 2\" is slot 1."
+        }
+      }
+    }
+  },
+  "issues": {
+    "api_disabled": {
+      "title": "The GHL API is disabled on {host}",
+      "description": "Every GHL query answered NACK (-105), which means the GHL API is switched off or read-only on the device at {host}. Enable it in the GHL software under System -> GHL API (\"Full access\" or \"Read only\"), then reload this integration. Note: the API also resets to disabled after a firmware update."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GHL ProfiLux / Mitras",
+        "description": "Verbinde dich mit deinem GHL-Aquariencomputer. WebSocket (Standard) nutzt den dokumentierten Multi-Client-Endpunkt auf Port 80 und funktioniert parallel zu anderer Software; TCP nutzt die Single-Client-API auf Port 10002.",
+        "data": {
+          "host": "Host",
+          "transport": "Transport",
+          "port": "TCP-Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des ProfiLux- bzw. Mitras-Geräts. Eine IP-Adresse funktioniert immer. Bevorzuge den .local-mDNS-Namen (z. B. profilux.local): Home Assistant löst .local über Multicast-DNS auf, ein nackter Hostname scheitert oft - HA (besonders HA OS) leitet Namen ohne Punkt standardmäßig nicht an das Router-DNS weiter.",
+          "transport": "WebSocket (empfohlen, Multi-Client) oder TCP (Single-Client)",
+          "port": "Wird nur bei Transport TCP verwendet (Standard 10002)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Prüfe die Adresse und ob das Gerät erreichbar ist (WebSocket: Port 80, TCP: der konfigurierte Port). Hinweis zu TCP: Der Port bedient nur einen Client gleichzeitig - schließe zuerst GHL Control Center / GHL Connect oder wechsle auf WebSocket."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GHL-Optionen",
+        "description": "Transport, Abfrageintervall und Anzahl der abgefragten Ressourcen anpassen. WebSocket (Standard) verbindet sich mit Port 80 und erlaubt mehrere Clients; TCP nutzt die Single-Client-API auf dem Portfeld unten (Standard 10002). Nicht verfügbare Ressourcen werden automatisch übersprungen. Änderungen an Transport oder Ressourceneinträgen laden die Integration neu.",
+        "data": {
+          "transport": "Transport",
+          "port": "TCP-Port",
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "timeout": "Timeout pro Kommando (Sekunden)",
+          "max_sensor_index": "Abzufragende Sensor-Slots",
+          "max_switch_index": "Abzufragende Schaltkanäle",
+          "max_doser_index": "Abzufragende Dosierpumpen",
+          "max_flow_index": "Abzufragende Durchflusssensoren",
+          "max_level_index": "Abzufragende Pegelsensoren",
+          "max_ion_index": "Abzufragende ION-Director-Kanäle",
+          "max_illum_index": "Abzufragende Beleuchtungskanäle",
+          "thunderstorm_duration": "Gewitter-Dauer (Minuten)",
+          "use_names": "Vom Gerät vergebene Namen verwenden (DESCRIPTION, nur ProfiLux)",
+          "hide_unnamed": "Kanäle ohne Geräte-Namen ausblenden",
+          "sensor_config": "Sensor-Einheiten / Geräteklassen"
+        },
+        "data_description": {
+          "port": "TCP-Port (Standard 10002). Wird nur bei Transport TCP verwendet - WebSocket ignoriert dieses Feld und verbindet sich immer mit Port 80.",
+          "scan_interval": "Wie oft die verfügbaren Ressourcen abgefragt werden. Standard sind 10 s, das Minimum 5 s; ein Durchlauf deiner konfigurierten Kanäle dauert meist nur wenige Sekunden, danach startet die nächste Abfrage mit reichlich Puffer. Erhöhen, um die Last auf Gerät oder Netzwerk zu senken.",
+          "timeout": "Das Gerät antwortet normalerweise innerhalb weniger Hundertstel Sekunden; 10 s ist ein großzügiger Standard, 5-10 s passen für LAN-Setups",
+          "hide_unnamed": "Kanäle, die in der GHL-Software ohne Namen beschrieben sind, gelten als ungenutzt und erhalten keine Entitäten. Benenne einen Kanal in der GHL-Software um und lade die Integration neu, um ihn anzuzeigen. Erfordert \"Vom Gerät vergebene Namen verwenden\".",
+          "sensor_config": "Die GHL-API stellt keine Einheiten bereit, daher werden sie hier konfiguriert: Einträge \"Index=Einheit:Geräteklasse\", getrennt mit \";\" (Geräteklasse optional). Beispiel: 0=°C:temperature;1=pH — Slot 0 erhält die Einheit °C mit Geräteklasse temperature (aktiviert Einheitenumrechnung und Graphen), Slot 1 die Einheit pH ohne Klasse. Die Indizes sind 0-basiert: die Entität \"Sensor 1\" ist Slot 0, \"Sensor 2\" ist Slot 1."
+        }
+      }
+    }
+  },
+  "issues": {
+    "api_disabled": {
+      "title": "Die GHL-API ist auf {host} deaktiviert",
+      "description": "Jede GHL-Abfrage antwortete mit NACK (-105), d.h. die GHL-API ist auf dem Gerät unter {host} ausgeschaltet oder nur lesbar. Aktiviere sie in der GHL-Software unter System -> GHL API (\"Vollzugriff\" oder \"Nur lesen\") und lade diese Integration danach neu. Hinweis: Nach einem Firmware-Update ist die API ebenfalls wieder deaktiviert."
+    }
+  }
+}
